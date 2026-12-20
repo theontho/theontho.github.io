@@ -795,6 +795,34 @@
       "screenshots": []
     },
     {
+      "id": "arq-browser",
+      "name": "arq-browser",
+      "category": "minor",
+      "repo": "theontho/arq-browser",
+      "role": "author",
+      "status": "early",
+      "progress": "Alpha read-only local web UI built on arq-purge's reader; tested on synthetic sets and never modifies Arq data or backupset.db.",
+      "summary": "Read-only local web browser and bloat analyzer for Arq 7 backup sets: browse snapshots, preview or download files, and audit what takes up space.",
+      "highlights": [
+        "Discovers local Arq caches and browses snapshots and sizes from backupset.db before unlocking",
+        "Unlocks sets in memory to decode trees, preview text/hex, and download verified files",
+        "Runs cached bloat audits: unpacked live vs. historical 'ghost' bytes, backupset.db anatomy, tree churn, and retention what-if simulation",
+        "Strictly read-only (clones SQLite DB to a private temp copy, binds to 127.0.0.1 with per-process session tokens)"
+      ],
+      "tech": [
+        "Python",
+        "Backup",
+        "Web UI"
+      ],
+      "links": [
+        {
+          "label": "arq-purge",
+          "url": "https://github.com/theontho/arq-purge"
+        }
+      ],
+      "screenshots": []
+    },
+    {
       "id": "ffmi-calculator",
       "name": "FFMI Calculator",
       "category": "side",
