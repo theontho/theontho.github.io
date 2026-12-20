@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mahyar (Mac) McDonald · Projects</title>
-  <meta name="description" content="A showcase of Mahyar (Mac) McDonald's projects: genomics tools, a web RPG, home-lab automation, local-AI pipelines and more.">
+  <meta name="description" content="Mahyar (Mac) McDonald's projects: genomics tools, system monitors, AI evaluations, agent tooling, games and home-lab automation.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mahyar (Mac) McDonald">
   <meta property="og:url" content="https://theontho.github.io/">
   <meta property="og:title" content="Mahyar (Mac) McDonald · Projects">
-  <meta property="og:description" content="What I&#x27;ve been building, how it&#x27;s going, and screenshots: genomics tools, games, home-lab automation and local-AI pipelines.">
+  <meta property="og:description" content="What I&#x27;ve been building, how it&#x27;s going, and screenshots: genomics tools, system monitors, AI evaluations, agent tooling and games.">
   <meta property="og:image" content="https://theontho.github.io/assets/social/site.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Mahyar (Mac) McDonald&#x27;s project showcase: a mosaic of project screenshots">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mahyar (Mac) McDonald · Projects">
-  <meta name="twitter:description" content="What I&#x27;ve been building, how it&#x27;s going, and screenshots: genomics tools, games, home-lab automation and local-AI pipelines.">
+  <meta name="twitter:description" content="What I&#x27;ve been building, how it&#x27;s going, and screenshots: genomics tools, system monitors, AI evaluations, agent tooling and games.">
   <meta name="twitter:image" content="https://theontho.github.io/assets/social/site.jpg">
   <meta name="twitter:image:alt" content="Mahyar (Mac) McDonald&#x27;s project showcase: a mosaic of project screenshots">
   <meta name="color-scheme" content="dark light">
@@ -26,34 +26,41 @@
   <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#projects">Skip to projects</a>
+  <a class="skip" href="#main-content">Skip to projects</a>
 
   <header class="hero">
     <div class="wrap">
-      <p class="eyebrow">Project showcase</p>
+      <p class="local-banner" id="local-banner" hidden></p>
       <h1 id="name">Mahyar (Mac) McDonald</h1>
       <p class="tagline" id="tagline"></p>
       <ul class="hero-links" id="profile-links"></ul>
-      <dl class="totals" id="totals"></dl>
+      <p class="hero-summary" id="totals"></p>
     </div>
   </header>
 
   <nav class="toolbar" aria-label="Filter projects">
     <div class="wrap toolbar-inner">
-      <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
-      <label class="search">
-        <span class="visually-hidden">Search projects</span>
-        <input id="search" type="search" placeholder="Search projects, tech…" autocomplete="off">
-      </label>
-      <div class="view-toggle" role="group" aria-label="View">
-        <button type="button" data-view="projects" aria-pressed="true">Projects</button>
-        <button type="button" data-view="gallery" aria-pressed="false">Gallery</button>
+      <div class="toolbar-row">
+        <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+        <div class="toolbar-actions">
+          <label class="search">
+            <span class="visually-hidden">Search projects</span>
+            <input id="search" type="search" placeholder="Search projects, tech…" autocomplete="off">
+          </label>
+          <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filters-panel">Filters</button>
+          <div class="view-toggle" role="group" aria-label="View">
+            <button type="button" data-view="projects" aria-pressed="true">Projects</button>
+            <button type="button" data-view="gallery" aria-pressed="false">Gallery</button>
+          </div>
+        </div>
       </div>
-      <div class="filters" id="filters" aria-label="More filters"></div>
+      <div class="filters-panel" id="filters-panel" hidden>
+        <div class="filters" id="filters" aria-label="More filters"></div>
+      </div>
     </div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" id="main-content">
     <section id="featured" class="featured" aria-label="Featured projects"></section>
     <div id="projects"></div>
     <section id="gallery" class="gallery-section" hidden>
@@ -65,7 +72,7 @@
   </main>
 
   <footer class="wrap footer">
-    <p>Stats come from GitHub and refresh daily<span id="generated"></span>. Built as a plain static site; <a href="https://github.com/theontho/theontho.github.io">source on GitHub</a>.</p>
+    <p>Stats refresh daily from GitHub<span id="generated"></span> · <a href="https://github.com/theontho/theontho.github.io">Source on GitHub</a>.</p>
   </footer>
 
   <dialog id="project-dialog" aria-labelledby="dialog-title">

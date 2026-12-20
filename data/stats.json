@@ -1,65 +1,76 @@
 {
-  "generated_at": "2026-12-03T11:37:20+00:00",
+  "generated_at": "2026-12-20T21:50:25+00:00",
   "projects": {
     "wgsextract-cli": {
       "stars": 9,
       "forks": 1,
       "language": "Python",
-      "pushed_at": "2026-12-03T08:22:28Z",
+      "pushed_at": "2026-12-20T21:47:10Z",
       "created_at": "2026-05-02T02:30:04Z",
-      "open_issues": 51,
+      "open_issues": 71,
       "archived": false,
       "private": false,
       "url": "https://github.com/WGSExtract/wgsextract-cli",
       "release": {
-        "tag": "v0.12.0",
-        "published_at": "2026-12-01T23:31:32Z"
+        "tag": "v0.17.2",
+        "published_at": "2026-12-19T01:02:40Z"
       }
     },
-    "gui-for-cli": {
-      "stars": 7,
-      "forks": 0,
-      "language": "TypeScript",
-      "pushed_at": "2026-12-02T04:44:50Z",
-      "created_at": "2026-05-07T18:39:48Z",
-      "open_issues": 1,
+    "bedside": {
+      "stars": 3,
+      "forks": 2,
+      "language": "Rust",
+      "pushed_at": "2026-12-16T17:36:38Z",
+      "created_at": "2026-12-06T23:04:33Z",
+      "open_issues": 2,
       "archived": false,
       "private": false,
-      "url": "https://github.com/WGSExtract/gui-for-cli-outdated",
+      "url": "https://github.com/theontho/bedside",
       "release": {
-        "tag": "v0.8.7",
-        "published_at": "2026-11-12T00:58:10Z"
+        "tag": "v0.4.3",
+        "published_at": "2026-12-15T18:21:40Z"
       }
     },
-    "desktop-ui-eval": {
-      "stars": 7,
+    "intentbench-explorer": {
+      "stars": 0,
       "forks": 0,
-      "language": "TypeScript",
-      "pushed_at": "2026-12-02T04:44:50Z",
-      "created_at": "2026-05-07T18:39:48Z",
-      "open_issues": 1,
+      "language": "HTML",
+      "pushed_at": "2026-12-20T21:49:30Z",
+      "created_at": "2026-12-18T04:05:44Z",
+      "open_issues": 0,
       "archived": false,
       "private": false,
-      "url": "https://github.com/WGSExtract/gui-for-cli-outdated",
+      "url": "https://github.com/theontho/intentbench-explorer"
+    },
+    "agent-coord": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Go",
+      "pushed_at": "2026-12-20T19:44:34Z",
+      "created_at": "2026-12-13T02:14:46Z",
+      "open_issues": 6,
+      "archived": false,
+      "private": false,
+      "url": "https://github.com/theontho/agent-coord",
       "release": {
-        "tag": "v0.8.7",
-        "published_at": "2026-11-12T00:58:10Z"
+        "tag": "agent-coord-fe087c3f7c6d6b28",
+        "published_at": "2026-12-20T19:44:38Z"
       }
     },
-    "gui-shootout-2026-11": {},
+    "desktop-ui-eval": {},
     "apple-silicon-aligners": {
       "stars": 9,
       "forks": 1,
       "language": "Python",
-      "pushed_at": "2026-12-03T08:22:28Z",
+      "pushed_at": "2026-12-20T21:47:10Z",
       "created_at": "2026-05-02T02:30:04Z",
-      "open_issues": 51,
+      "open_issues": 71,
       "archived": false,
       "private": false,
       "url": "https://github.com/WGSExtract/wgsextract-cli",
       "release": {
-        "tag": "v0.12.0",
-        "published_at": "2026-12-01T23:31:32Z"
+        "tag": "v0.17.2",
+        "published_at": "2026-12-19T01:02:40Z"
       }
     },
     "dawnbreakers": {
@@ -76,16 +87,16 @@
     "amaran-cli": {
       "stars": 10,
       "forks": 1,
-      "language": "TypeScript",
-      "pushed_at": "2026-11-19T02:19:18Z",
+      "language": "Rust",
+      "pushed_at": "2026-12-09T21:39:18Z",
       "created_at": "2025-10-27T05:31:57Z",
       "open_issues": 2,
       "archived": false,
       "private": false,
       "url": "https://github.com/theontho/amaran-cli",
       "release": {
-        "tag": "v1.12.0",
-        "published_at": "2026-09-14T04:49:57Z"
+        "tag": "v1.15.0",
+        "published_at": "2026-12-09T21:39:18Z"
       }
     },
     "ssi-lights": {
@@ -139,9 +150,35 @@
       "pushed_at": "2026-10-18T06:53:49Z",
       "created_at": "2026-08-31T02:14:01Z",
       "open_issues": 0,
-      "archived": false,
+      "archived": true,
       "private": false,
       "url": "https://github.com/theontho/ai-node-management"
+    },
+    "apple-feedback-cli": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-17T06:04:42Z",
+      "created_at": "2026-12-17T06:04:36Z",
+      "open_issues": 0,
+      "archived": false,
+      "private": false,
+      "url": "https://github.com/theontho/apple-feedback-cli",
+      "release": {
+        "tag": "v0.1.0",
+        "published_at": "2026-12-17T06:04:43Z"
+      }
+    },
+    "arq-purge": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "pushed_at": "2026-12-20T21:32:50Z",
+      "created_at": "2026-12-19T05:02:56Z",
+      "open_issues": 3,
+      "archived": false,
+      "private": false,
+      "url": "https://github.com/theontho/arq-purge"
     },
     "ffmi-calculator": {
       "stars": 1,
@@ -165,24 +202,24 @@
       "private": false,
       "url": "https://github.com/theontho/exercise-video-annotator"
     },
-    "hypr-control": {
+    "yt-gemini-summarize": {
       "stars": 0,
       "forks": 0,
-      "language": "Python",
-      "pushed_at": "2026-09-19T09:06:22Z",
-      "created_at": "2026-09-19T08:40:14Z",
+      "language": "JavaScript",
+      "pushed_at": "2026-11-25T01:44:54Z",
+      "created_at": "2026-11-11T02:25:48Z",
       "open_issues": 0,
       "archived": false,
       "private": false,
-      "url": "https://github.com/theontho/hypr-control"
+      "url": "https://github.com/theontho/yt-gemini-summarize"
     },
     "skill-dump": {
       "stars": 0,
       "forks": 0,
       "language": "Python",
-      "pushed_at": "2026-12-03T05:15:39Z",
+      "pushed_at": "2026-12-19T16:42:32Z",
       "created_at": "2026-05-05T17:52:51Z",
-      "open_issues": 15,
+      "open_issues": 2,
       "archived": false,
       "private": false,
       "url": "https://github.com/theontho/skill-dump"
@@ -194,7 +231,7 @@
       "pushed_at": "2026-07-25T23:33:47Z",
       "created_at": "2026-05-02T23:21:16Z",
       "open_issues": 2,
-      "archived": false,
+      "archived": true,
       "private": false,
       "url": "https://github.com/theontho/python-template"
     },
@@ -205,7 +242,7 @@
       "pushed_at": "2026-08-01T10:26:26Z",
       "created_at": "2026-05-02T23:43:23Z",
       "open_issues": 2,
-      "archived": false,
+      "archived": true,
       "private": false,
       "url": "https://github.com/theontho/ts-cli-template"
     },
@@ -216,27 +253,35 @@
       "pushed_at": "2026-08-01T11:38:44Z",
       "created_at": "2026-05-03T20:51:41Z",
       "open_issues": 2,
-      "archived": false,
+      "archived": true,
       "private": false,
       "url": "https://github.com/theontho/apple-template"
     },
     "sheprd": {
-      "stars": 2410,
-      "forks": 221,
+      "stars": 2474,
+      "forks": 228,
       "language": "Rust",
-      "pushed_at": "2026-12-03T09:29:19Z",
+      "pushed_at": "2026-12-20T21:41:50Z",
       "created_at": "2026-09-20T05:22:39Z",
-      "open_issues": 206,
+      "open_issues": 200,
       "archived": false,
       "private": false,
       "url": "https://github.com/sheprd-labs/sheprd",
       "release": {
-        "tag": "v20261201.1",
-        "published_at": "2026-12-01T16:28:50Z"
+        "tag": "v20261220.350",
+        "published_at": "2026-12-20T07:03:49Z"
       },
       "merged_prs": 22,
-      "open_prs": 0,
+      "open_prs": 1,
       "pull_requests": [
+        {
+          "number": 2403,
+          "title": "feat(bedside): bedside as a data backend for load, ports and capacity",
+          "url": "https://github.com/sheprd-labs/sheprd/pull/2403",
+          "state": "open",
+          "created_at": "2026-12-14T07:51:20Z",
+          "merged_at": null
+        },
         {
           "number": 1603,
           "title": "fix(moonframe): show the GPU, honor the status bar button settings, and drag the window from the sidebar",
@@ -526,37 +571,19 @@
         }
       ]
     },
-    "pi-browser": {
-      "stars": 4,
-      "forks": 4,
-      "language": "JavaScript",
-      "pushed_at": "2026-11-30T22:14:45Z",
-      "created_at": "2026-09-15T18:30:27Z",
-      "open_issues": 0,
-      "archived": false,
-      "private": false,
-      "url": "https://github.com/portlandiator/PI_browser",
-      "release": {
-        "tag": "visitor-counts",
-        "published_at": "2026-11-13T05:53:55Z"
-      },
-      "merged_prs": 0,
-      "open_prs": 0,
-      "pull_requests": []
-    },
     "yleaf": {
       "stars": 40,
       "forks": 14,
       "language": "Python",
-      "pushed_at": "2026-11-04T16:13:06Z",
+      "pushed_at": "2026-12-18T17:55:47Z",
       "created_at": "2019-06-11T12:43:06Z",
       "open_issues": 0,
       "archived": false,
       "private": false,
       "url": "https://github.com/genid/Yleaf",
       "release": {
-        "tag": "v4.1.7",
-        "published_at": "2026-11-04T16:54:24Z"
+        "tag": "v4.1.9",
+        "published_at": "2026-12-18T17:08:30Z"
       },
       "merged_prs": 1,
       "open_prs": 0,
@@ -571,14 +598,42 @@
         }
       ]
     },
+    "fastvep": {
+      "stars": 175,
+      "forks": 39,
+      "language": "Rust",
+      "pushed_at": "2026-12-08T20:58:12Z",
+      "created_at": "2026-03-31T12:38:10Z",
+      "open_issues": 0,
+      "archived": false,
+      "private": false,
+      "url": "https://github.com/Huang-lab/fastVEP",
+      "release": {
+        "tag": "v0.6.2",
+        "published_at": "2026-11-19T15:36:26Z"
+      },
+      "merged_prs": 1,
+      "open_prs": 0,
+      "pull_requests": [
+        {
+          "number": 196,
+          "title": "fix(acmg): require PM2 rarity before awarding PM3",
+          "url": "https://github.com/Huang-lab/fastVEP/pull/196",
+          "state": "merged",
+          "created_at": "2026-11-26T01:39:13Z",
+          "merged_at": "2026-12-04T12:21:46Z"
+        }
+      ]
+    },
+    "gui-for-cli": {},
     "wgsextract-dev-repo": {
       "stars": 3,
       "forks": 1,
       "language": "Python",
       "pushed_at": "2026-05-20T21:47:52Z",
       "created_at": "2025-12-28T22:00:23Z",
-      "open_issues": 3,
-      "archived": false,
+      "open_issues": 2,
+      "archived": true,
       "private": false,
       "url": "https://github.com/theontho/WGSExtractRepo"
     }

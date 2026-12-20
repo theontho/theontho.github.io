@@ -1,9 +1,28 @@
 "use strict";
 
 const FILTERS = ["visibility", "kind", "status", "tech", "has", "publish"];
-const state = { category: "all", query: "", view: "projects", project: null,
-  visibility: "all", kind: "all", status: "all", tech: "all", has: "all", publish: "all" };
-let data, stats, categoryById, galleryList = [], lightboxIndex = 0;
+const CHIP_LABELS = {
+  major: "Major",
+  minor: "Tools",
+  side: "Side",
+  tooling: "Tooling",
+  contrib: "Contributions",
+  archive: "Archive",
+};
+const EXCEPTIONAL_STATUSES = {
+  early: "Alpha",
+  beta: "Rough edges",
+  merged: "Merged",
+  superseded: "Superseded",
+};
+const SELF_EXPLANATORY_CATEGORIES = new Set(["major", "contrib", "archive"]);
+const PROJECT_ALIASES = { "gui-shootout-2026-11": "desktop-ui-eval" };
+
+const state = {
+  category: "all", query: "", view: "projects", project: null,
+  visibility: "all", kind: "all", status: "all", tech: "all", has: "all", publish: "all",
+};
+let data, stats, categoryById, galleryList = [], lightboxIndex = 0, filtersOpen = false;
 
 function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
@@ -33,14 +52,10 @@ function timeAgo(iso) {
   return `${years} year${years > 1 ? "s" : ""} ago`;
 }
 
-function hue(text) {
-  let n = 0;
-  for (const c of text) n = (n * 31 + c.charCodeAt(0)) % 360;
-  return `hsl(${n} 70% 55%)`;
-}
-
 const repoUrl = (p) => (p.repo ? `https://github.com/${p.repo}` : null);
 const statsFor = (p) => (p.noStats ? {} : (stats.projects || {})[p.id] || {});
+const isDefaultAllView = () =>
+  state.view === "projects" && state.category === "all" && !state.query && FILTERS.every((k) => state[k] === "all");
 
 const KINDS = {
   mine: { label: "My projects", test: (p) => p.role === "author" },
@@ -52,7 +67,7 @@ const HAS = {
   screenshots: { label: "Has screenshots", test: (p) => (p.screenshots || []).length > 0 },
   release: { label: "Has releases", test: (p) => !!statsFor(p).release && p.role !== "contributor" },
   prs: { label: "Has my pull requests", test: (p) => (statsFor(p).pull_requests || []).length > 0 },
-  live: { label: "Has a live site or download", test: (p) => (p.links || []).some((l) => /play|use it|live|docs site|desktop app|npm|sheprd\.org/i.test(l.label)) },
+  live: { label: "Has a live site or download", test: (p) => (p.links || []).some((l) => /play|use it|live|docs site|desktop app|npm|sheprd\.org|website|report/i.test(l.label)) },
 };
 
 function passesFilters(p, skip) {
@@ -69,8 +84,10 @@ function passesFilters(p, skip) {
 function matches(p, skip) {
   if (!passesFilters(p, skip)) return false;
   if (!state.query) return true;
-  const hay = [p.name, p.summary, p.progress, p.repo, p.private ? "private" : "public", p.publish?.recommendation,
-    ...(p.tech || []), ...(p.highlights || [])].join(" ").toLowerCase();
+  const hay = [
+    p.name, p.summary, p.progress, p.repo, p.private ? "private" : "public",
+    p.publish?.recommendation, ...(p.tech || []), ...(p.highlights || []),
+  ].join(" ").toLowerCase();
   return state.query.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
 }
 
@@ -81,29 +98,26 @@ function statusBadge(p) {
   return h("span", { class: `status status-${p.status}`, title: s.description || "" }, s.label);
 }
 
-function thumb(p) {
-  const shots = p.screenshots || [];
-  if (shots.length) {
-    return h("div", { class: "thumb" },
-      h("img", { src: shots[0].src, alt: shots[0].caption, loading: "lazy" }),
-      shots.length > 1 ? h("span", { class: "shots" }, `${shots.length} screenshots`) : null);
-  }
-  const lang = (p.tech || [])[0] || "";
-  return h("div", { class: "thumb" },
-    h("div", { class: "placeholder", style: `--hue:${hue(p.id)}`, "aria-hidden": "true" },
-      h("div", {}, h("b", {}, p.name.replace(/\(.*?\)/g, "").split(/[\s-]+/).filter((w) => /^[\p{L}\p{N}]/u.test(w)).map((w) => w[0]).join("").slice(0, 3).toUpperCase()), lang)));
+function cardStatusNote(p) {
+  const label = EXCEPTIONAL_STATUSES[p.status];
+  if (!label) return null;
+  const desc = data.statuses[p.status]?.description || "";
+  return h("span", { class: `card-status status-${p.status}`, title: desc }, label);
 }
 
-function metaRow(p) {
+function cardFootText(p) {
   const s = statsFor(p);
-  const items = [];
-  if (p.role === "contributor" && s.merged_prs) items.push(`${s.merged_prs} merged PR${s.merged_prs > 1 ? "s" : ""}`);
-  if (p.role === "contributor" && s.open_prs) items.push(`${s.open_prs} open PR${s.open_prs > 1 ? "s" : ""}`);
-  if (s.stars) items.push(`★ ${s.stars.toLocaleString()}${p.role === "contributor" ? " upstream" : ""}`);
-  if (s.local && s.commits) items.push(`${s.commits.toLocaleString()} commits`);
-  if (s.release && p.role !== "contributor") items.push(s.release.tag);
-  if (s.pushed_at) items.push(`updated ${timeAgo(s.pushed_at)}`);
-  return h("div", { class: "meta" }, items.map((t) => h("span", {}, t)));
+  const parts = [];
+  const primaryTech = (p.tech || []).slice(0, 2).join(" · ");
+  if (primaryTech) parts.push(primaryTech);
+  if (p.role === "contributor" && s.merged_prs) {
+    parts.push(`${s.merged_prs} merged PR${s.merged_prs > 1 ? "s" : ""}`);
+  } else if (s.release && p.role !== "contributor" && /^v?\d/.test(s.release.tag)) {
+    parts.push(s.release.tag);
+  } else if (s.pushed_at) {
+    parts.push(`updated ${timeAgo(s.pushed_at)}`);
+  }
+  return parts.join(" · ");
 }
 
 const byId = (id) => data.projects.find((x) => x.id === id);
@@ -125,21 +139,48 @@ function earlierVersions(p) {
       o.private ? " (private)" : "", `: ${o.summary}`))));
 }
 
-function card(p) {
+function card(p, className = "card") {
+  const shot = (p.screenshots || [])[0];
+  const note = cardStatusNote(p);
+  const kickerItems = [
+    note,
+    p.when ? h("span", { class: "card-when" }, p.when) : null,
+    p.private ? h("span", { class: "private-badge" }, "Private") : null,
+  ].filter(Boolean);
+  const foot = cardFootText(p);
   return h("article", {
-    class: "card", tabindex: "0", role: "button", "aria-label": `${p.name}: details`,
+    class: className, tabindex: "0", role: "button", "aria-label": `${p.name}: details`,
     onclick: () => openProject(p.id),
     onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openProject(p.id); } },
   },
-  thumb(p),
+  shot ? h("div", { class: "thumb" }, h("img", { src: shot.src, alt: shot.caption, loading: "lazy" })) : null,
   h("div", { class: "card-body" },
-    h("div", { class: "badges" }, statusBadge(p), whenBadge(p), p.private ? h("span", { class: "private-badge" }, "Private") : null),
+    kickerItems.length ? h("div", { class: "card-kicker" }, kickerItems) : null,
     h("h3", {}, p.name),
     h("p", { class: "summary" }, p.summary),
-    p.progress ? h("p", { class: "progress" }, p.progress) : null,
     replacedLine(p),
-    h("div", { class: "tags" }, (p.tech || []).map((t) => h("span", { class: "tag" }, t))),
-    metaRow(p)));
+    foot ? h("p", { class: "card-foot" }, foot) : null));
+}
+
+function compactRow(p) {
+  const note = cardStatusNote(p);
+  const meta = [
+    note,
+    p.when ? h("span", { class: "card-when" }, p.when) : null,
+    p.private ? h("span", { class: "private-badge" }, "Private") : null,
+  ].filter(Boolean);
+  const foot = cardFootText(p);
+  return h("li", { class: "compact-item" },
+    h("button", {
+      type: "button", class: "compact-row",
+      onclick: () => openProject(p.id),
+    },
+    h("span", { class: "compact-main" },
+      h("span", { class: "compact-head" },
+        h("strong", {}, p.name),
+        meta.length ? h("span", { class: "compact-notes" }, meta) : null),
+      h("span", { class: "compact-summary" }, p.summary)),
+    foot ? h("span", { class: "compact-foot" }, foot) : null));
 }
 
 function renderProfile() {
@@ -149,26 +190,36 @@ function renderProfile() {
   document.getElementById("profile-links").replaceChildren(
     ...prof.links.map((l) => h("li", {}, h("a", { href: l.url, rel: "me" }, l.label))));
   const own = data.projects.filter((p) => p.role === "author");
-  const shots = data.projects.reduce((n, p) => n + (p.screenshots || []).length, 0);
+  const contrib = data.projects.length - own.length;
   const merged = data.projects.reduce((n, p) => n + (statsFor(p).merged_prs || 0), 0);
   const releases = own.filter((p) => statsFor(p).release).length;
-  const totals = [
-    [own.length, "projects of my own"],
-    [data.projects.length - own.length, "projects I contribute to"],
-    [merged, "merged upstream PRs"],
-    [releases, "with published releases"],
-    [shots, "screenshots"],
-  ];
-  document.getElementById("totals").replaceChildren(
-    ...totals.map(([n, label]) => h("div", {}, h("dt", {}, label), h("dd", {}, n))));
+  const parts = [
+    `${own.length} own projects`,
+    `${contrib} contributions`,
+    merged ? `${merged} merged upstream PRs` : null,
+    releases ? `${releases} with releases` : null,
+  ].filter(Boolean);
+  document.getElementById("totals").textContent = parts.join(" · ");
   if (prof.local) {
     document.body.classList.add("local-copy");
-    document.querySelector(".hero .eyebrow").textContent = "Local copy · includes private projects · do not publish";
+    const banner = document.getElementById("local-banner");
+    banner.hidden = false;
+    banner.textContent = "Local copy · includes private projects · do not publish";
     document.title = `${document.title} (local)`;
   }
   if (stats.generated_at) {
     document.getElementById("generated").textContent = ` (last refresh ${new Date(stats.generated_at).toLocaleDateString()})`;
   }
+}
+
+function syncFilterDrawer() {
+  const activeCount = FILTERS.filter((k) => state[k] !== "all").length;
+  const btn = document.getElementById("filter-toggle");
+  const panel = document.getElementById("filters-panel");
+  panel.hidden = !filtersOpen;
+  btn.setAttribute("aria-expanded", String(filtersOpen));
+  btn.classList.toggle("active", filtersOpen || activeCount > 0);
+  btn.replaceChildren(...["Filters", activeCount ? h("span", { class: "count" }, activeCount) : null].filter(Boolean));
 }
 
 function renderChips() {
@@ -181,7 +232,9 @@ function renderChips() {
   }, label, h("span", { class: "count" }, count));
   document.getElementById("chips").replaceChildren(
     chip("all", "All", visible.length),
-    ...data.categories.filter((c) => counts[c.id] || state.category === c.id).map((c) => chip(c.id, c.title, counts[c.id])));
+    ...data.categories
+      .filter((c) => counts[c.id] || state.category === c.id)
+      .map((c) => chip(c.id, CHIP_LABELS[c.id] || c.title, counts[c.id])));
   renderFilters();
   document.querySelectorAll(".view-toggle button").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
@@ -213,37 +266,55 @@ function renderFilters() {
   ].filter(Boolean);
   const active = FILTERS.some((k) => state[k] !== "all") || state.category !== "all" || state.query;
   document.getElementById("filters").replaceChildren(...controls, ...[
-    active ? h("button", { type: "button", class: "clear", onclick: () => {
-      FILTERS.forEach((k) => { state[k] = "all"; });
-      state.category = "all"; state.query = ""; document.getElementById("search").value = ""; update();
-    } }, "Clear filters") : null].filter(Boolean));
+    active ? h("button", {
+      type: "button", class: "clear", onclick: () => {
+        FILTERS.forEach((k) => { state[k] = "all"; });
+        state.category = "all"; state.query = ""; document.getElementById("search").value = ""; update();
+      },
+    }, "Reset all") : null].filter(Boolean));
+  syncFilterDrawer();
 }
 
 function renderFeatured() {
   const el = document.getElementById("featured");
-  const show = state.view === "projects" && state.category === "all" && !state.query && FILTERS.every((k) => state[k] === "all");
+  const show = isDefaultAllView();
   el.hidden = !show;
   if (!show) return;
-  el.replaceChildren(...data.projects.filter((p) => p.featured).map((p) => {
-    const img = (p.screenshots || [])[0];
-    return h("article", {
-      class: "feature", tabindex: "0", role: "button", "aria-label": `${p.name}: details`,
-      style: img ? `background-image:url('${img.src}')` : "",
-      onclick: () => openProject(p.id),
-      onkeydown: (e) => { if (e.key === "Enter") openProject(p.id); },
-    }, h("div", { class: "feature-text" }, h("div", { class: "badges" }, statusBadge(p), whenBadge(p)), h("h3", {}, p.name), h("p", {}, p.summary)));
-  }));
+  const featured = data.projects.filter((p) => p.featured);
+  el.replaceChildren(
+    h("div", { class: "section-head" }, h("h2", {}, "Featured")),
+    h("div", { class: "featured-grid" }, featured.map((p) => card(p, "card feature-card"))));
+}
+
+function renderCategoryItems(items) {
+  const withShots = items.filter((p) => (p.screenshots || []).length > 0);
+  const textOnly = items.filter((p) => !(p.screenshots || []).length);
+  return [
+    withShots.length ? h("div", { class: "grid" }, withShots.map((p) => card(p))) : null,
+    textOnly.length ? h("ul", { class: "compact-list" }, textOnly.map(compactRow)) : null,
+  ].filter(Boolean);
 }
 
 function renderProjects() {
   const root = document.getElementById("projects");
   root.hidden = state.view !== "projects";
+  const defaultAll = isDefaultAllView();
   const sections = data.categories.map((c) => {
-    const items = data.projects.filter((p) => p.category === c.id && matches(p));
+    const items = data.projects.filter((p) =>
+      p.category === c.id && !(defaultAll && p.featured) && matches(p));
     if (!items.length) return null;
+    if (c.id === "archive" && defaultAll) {
+      return h("section", { class: "category category-archive", id: `cat-${c.id}` },
+        h("details", { class: "archive-disclosure" },
+          h("summary", {}, `Archive · ${items.length} older or superseded project${items.length === 1 ? "" : "s"}`),
+          ...renderCategoryItems(items)));
+    }
+    const title = (c.id === "major" && defaultAll) ? "More major projects" : c.title;
+    const showBlurb = c.blurb && !SELF_EXPLANATORY_CATEGORIES.has(c.id);
     return h("section", { class: "category", id: `cat-${c.id}` },
-      h("h2", {}, c.title), h("p", { class: "section-blurb" }, c.blurb),
-      h("div", { class: "grid" }, items.map(card)));
+      h("h2", {}, title),
+      showBlurb ? h("p", { class: "section-blurb" }, c.blurb) : null,
+      ...renderCategoryItems(items));
   }).filter(Boolean);
   root.replaceChildren(...sections);
   return sections.length;
@@ -283,6 +354,7 @@ function update() {
 }
 
 function openProject(id) {
+  id = PROJECT_ALIASES[id] || id;
   const p = data.projects.find((x) => x.id === id);
   if (!p) return;
   state.project = id;
@@ -309,28 +381,32 @@ function openProject(id) {
   document.getElementById("dialog-body").replaceChildren(...[
     h("div", { class: "dialog-head" },
       h("div", {},
-        h("span", { class: "category-label" }, categoryById[p.category].title), " ",
-        statusBadge(p), " ", whenBadge(p),
+        h("div", { class: "dialog-meta" },
+          h("span", { class: "category-label" }, categoryById[p.category].title),
+          statusBadge(p),
+          whenBadge(p),
+          p.private ? h("span", { class: "private-badge" }, "Private") : null),
         h("h2", { id: "dialog-title" }, p.name)),
       h("button", { type: "button", class: "close", "aria-label": "Close", onclick: () => dialog.close() }, "×")),
     h("p", { class: "dialog-summary" }, p.summary),
-    p.progress ? h("p", { class: "progress" }, h("strong", {}, "How it's going: "), p.progress) : null,
+    links.length ? h("ul", { class: "link-list dialog-links" }, links.map((l) =>
+      h("li", {}, h("a", { href: l.url, class: l.primary ? "primary" : null }, l.label)))) : null,
+    p.progress ? h("p", { class: "progress" }, h("strong", {}, "Status: "), p.progress) : null,
     replacedLine(p),
-    h("div", { class: "stat-row" }, statItems.map(([k, v]) => h("div", { class: "stat" }, k, h("b", {}, v)))),
+    statItems.length ? h("div", { class: "stat-row" }, statItems.map(([k, v]) => h("div", { class: "stat" }, k, h("b", {}, v)))) : null,
     h("div", { class: "dialog-cols" },
       h("div", {}, h("h3", {}, "Highlights"), h("ul", {}, (p.highlights || []).map((x) => h("li", {}, x)))),
       h("div", {},
-        links.length ? h("h3", {}, "Links") : null,
-        links.length ? h("ul", { class: "link-list" }, links.map((l) => h("li", {}, h("a", { href: l.url, class: l.primary ? "primary" : null }, l.label)))) : null,
-        h("h3", {}, "Built with"), h("div", { class: "tags" }, (p.tech || []).map((t) => h("span", { class: "tag" }, t))))),
+        h("h3", {}, "Built with"),
+        h("p", { class: "tech-line" }, (p.tech || []).join(" · ")))),
+    shots.length ? h("div", { class: "dialog-shots" }, shots.map((x, i) =>
+      h("button", { type: "button", onclick: () => openLightbox(shots, i) },
+        h("img", { src: x.src, alt: x.caption, loading: "lazy" }), h("span", {}, x.caption)))) : null,
     prList(p, s),
     earlierVersions(p),
     p.publish ? h("div", { class: "publish" },
       h("h3", {}, "Going public"),
       h("p", {}, h("strong", {}, p.publish.recommendation), p.publish.effort ? ` · effort ${p.publish.effort}` : "", p.publish.notes ? `. ${p.publish.notes}` : "")) : null,
-    shots.length ? h("div", { class: "dialog-shots" }, shots.map((x, i) =>
-      h("button", { type: "button", onclick: () => openLightbox(shots, i) },
-        h("img", { src: x.src, alt: x.caption, loading: "lazy" }), h("span", {}, x.caption)))) : null,
   ].filter(Boolean));
   if (!dialog.open) dialog.showModal();
 }
@@ -340,11 +416,12 @@ function prList(p, s) {
   if (!prs.length) return null;
   const date = (iso) => new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
   return h("div", { class: "prs" },
-    h("h3", {}, `My pull requests (${prs.length})`),
-    h("ul", {}, prs.map((pr) => h("li", {},
-      h("span", { class: `pr-state pr-${pr.state}` }, pr.state),
-      h("a", { href: pr.url }, pr.title),
-      h("span", { class: "pr-date" }, ` #${pr.number} · ${date(pr.merged_at || pr.created_at)}`)))));
+    h("details", { class: "prs-disclosure", open: prs.length <= 3 ? true : undefined },
+      h("summary", {}, `My pull requests (${prs.length})`),
+      h("ul", {}, prs.map((pr) => h("li", {},
+        h("span", { class: `pr-state pr-${pr.state}` }, pr.state),
+        h("a", { href: pr.url }, pr.title),
+        h("span", { class: "pr-date" }, ` #${pr.number} · ${date(pr.merged_at || pr.created_at)}`))))));
 }
 
 function openLightbox(list, index) {
@@ -374,6 +451,10 @@ function wire() {
   const search = document.getElementById("search");
   search.value = state.query;
   search.addEventListener("input", () => { state.query = search.value.trim(); update(); });
+  document.getElementById("filter-toggle").addEventListener("click", () => {
+    filtersOpen = !filtersOpen;
+    syncFilterDrawer();
+  });
   document.querySelectorAll(".view-toggle button").forEach((b) =>
     b.addEventListener("click", () => { state.view = b.dataset.view; update(); }));
   const dialog = document.getElementById("project-dialog");
@@ -403,6 +484,7 @@ async function main() {
   if (params.get("view") === "gallery") state.view = "gallery";
   state.query = params.get("q") || "";
   FILTERS.forEach((k) => { if (params.get(k)) state[k] = params.get(k); });
+  if (FILTERS.some((k) => state[k] !== "all")) filtersOpen = true;
   renderProfile();
   wire();
   update();

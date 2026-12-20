@@ -67,11 +67,6 @@ WEB = {
         out="wgsextract-cli/app-site.webp",
         wait=3000,
     ),
-    "pi-browser": dict(
-        url="https://portlandiator.github.io/PI_browser/",
-        out="pi-browser/reading-room.webp",
-        wait=6000,
-    ),
     "herdr-site": dict(
         url="https://sheprd.org",
         out="herdr/site.webp",

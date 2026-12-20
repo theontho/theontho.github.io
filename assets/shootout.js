@@ -444,6 +444,11 @@ function ago(iso) {
 
 function renderLive(offline = false) {
   const badge = document.getElementById("live-badge");
+  if (data?.stats && data.stats.building === 0 && data.stats.queued === 0) {
+    badge.hidden = true;
+    return;
+  }
+  badge.hidden = false;
   badge.classList.toggle("offline", offline);
   if (!data) return;
   const when = new Date(data.generatedAt);

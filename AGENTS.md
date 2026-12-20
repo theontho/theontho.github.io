@@ -16,3 +16,43 @@
   `p/<id>/` share pages that give each project its own card) and look at the
   images; `scripts/check.py` fails on missing or stale ones.
 - Keep it a plain static site with no build step or dependencies.
+
+## Design & UI rules
+
+### ADHD-friendly layout & cognitive load
+
+- Keep the desktop filter toolbar to a single row; hide secondary `<select>`
+  filters behind a disclosure toggle until requested.
+- Do not duplicate featured projects in the default unfiltered `"All"` view.
+- Keep project cards minimal: screenshot (only if a real one exists), title
+  plus at most one quiet note, 2-line clamped summary, and a single-line footer.
+  Put progress notes, full tech lists, highlights, and PR lists in the detail
+  dialog.
+- Do not render large placeholder or monogram boxes for projects without
+  screenshots; show them as compact text rows separated by hairlines.
+- Collapse archived sections and long PR lists behind native `<details>`.
+- Constrain prose line lengths to `<= 65ch` with generous whitespace between
+  sections.
+
+### LLM UI Smells checklist
+
+Audit every UI change against
+<https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb>:
+
+- **Motivated moves only**: no unmotivated radial/aurora gradients, unused
+  `backdrop-filter`, or decorative animations.
+- **No tactical eyebrows**: omit decorative uppercase tracked labels (such as
+  `PROJECT SHOWCASE`, `HIGHLIGHTS`, or `// 01`) when the heading already
+  communicates the section.
+- **No fake telemetry or badge spam**: never display pulsing `Live` dots on
+  static or finished pages, and only show status labels on cards for
+  non-default/exceptional states (`early`, `beta`, `merged`, `superseded`), not
+  green `Active` dots on every normal project.
+- **No context leakage**: write copy for visitors, not about the site's build
+  stack or internal prompt instructions.
+- **No card inception**: avoid nesting bordered boxes inside dialogs or cards;
+  use typography, whitespace, and hairline dividers instead.
+- **No emoji decoration** in UI headings, labels, or buttons.
+- **Plain-spoken copy**: concrete nouns and verbs; no startup hype (*flagship*,
+  *elevate*, *unleash*, *supercharge*, *seamless*, *intuitive*) and no subtitles
+  that repeat the heading.

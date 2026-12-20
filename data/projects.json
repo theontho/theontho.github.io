@@ -2,7 +2,7 @@
   "profile": {
     "name": "Mahyar (Mac) McDonald",
     "handle": "theontho",
-    "tagline": "Hobby projects that scratch my own itches: genomics tools, games, home-lab automation, local-AI pipelines and the occasional calculator.",
+    "tagline": "Hobby projects that scratch my own itches: genomics tools, system monitors, AI evaluations, agent tooling, games and home-lab automation.",
     "links": [
       {
         "label": "GitHub",
@@ -11,10 +11,6 @@
       {
         "label": "WGS Extract org",
         "url": "https://github.com/WGSExtract"
-      },
-      {
-        "label": "Discord",
-        "url": "https://discord.gg/65K2cB3ppP"
       }
     ]
   },
@@ -56,27 +52,27 @@
     {
       "id": "major",
       "title": "Major projects",
-      "blurb": "The big, long-running ones with hundreds of commits."
+      "blurb": "Long-running projects and benchmarks."
     },
     {
       "id": "minor",
       "title": "Minor projects",
-      "blurb": "Focused tools that solve one problem well and that I use regularly."
+      "blurb": "Focused tools that solve one problem well."
     },
     {
       "id": "side",
       "title": "Small side projects",
-      "blurb": "Quick builds, experiments and things made in an afternoon or a weekend."
+      "blurb": "Quick builds, experiments and weekend projects."
     },
     {
       "id": "tooling",
-      "title": "Templates & tooling",
-      "blurb": "Starters and agent tooling I reuse to begin new projects quickly."
+      "title": "Tooling",
+      "blurb": "Agent skills and tooling I reuse across machines."
     },
     {
       "id": "contrib",
       "title": "Contributions & forks",
-      "blurb": "Other people's projects I have contributed features and fixes to."
+      "blurb": "Other people's projects I contribute features and fixes to."
     },
     {
       "id": "archive",
@@ -93,17 +89,18 @@
       "repo": "WGSExtract/wgsextract-cli",
       "role": "author",
       "status": "active",
-      "progress": "Releasing regularly (v0.8.x). The desktop app is in alpha, and Linux ARM64 support is in phase 1.",
+      "progress": "Releasing regularly (v0.17.2). Ships the Svelte 5 New UI and local Go daemon (wgsextractd) packaged with Tauri, a built-in offline genome viewer, native Linux x86_64/ARM64 support, and native Yleaf v4.1.9 with ancient-DNA support.",
       "summary": "A local-first toolkit that turns whole-genome sequencing files into useful files, reports and extracts, as a scriptable CLI plus a desktop app.",
       "highlights": [
         "An independent command-line rewrite of WGS Extract that wraps samtools, bcftools, bwa/minimap2, GATK, Haplogrep and VEP",
         "Inspects BAM/CRAM files, simulates consumer microarray files (23andMe, AncestryDNA), and calls and annotates variants",
-        "Includes native Yleaf-derived Y-DNA haplogroup analysis",
-        "Ships a cross-platform desktop app (Tauri) built with GUI for CLI, plus one-line installers",
+        "Includes native Yleaf v4.1.9-derived Y-DNA haplogroup analysis with ancient-DNA marker filtering",
+        "Ships a cross-platform desktop app (Svelte 5 New UI + Go daemon + Tauri) with a built-in offline genome viewer and one-line installers",
         "Built to be AI-agent friendly: everything is a CLI command with structured output"
       ],
       "tech": [
         "Python",
+        "Go",
         "TypeScript",
         "Tauri",
         "Bioinformatics"
@@ -130,8 +127,8 @@
       "screenshots": [
         {
           "src": "screenshots/wgsextract-cli/desktop-app.webp",
-          "caption": "The WGS Extract desktop app",
-          "source": "Project website"
+          "caption": "The WGS Extract desktop app (New UI)",
+          "source": "Project repository"
         },
         {
           "src": "screenshots/wgsextract-cli/docs-site.webp",
@@ -151,189 +148,225 @@
       ]
     },
     {
-      "id": "gui-for-cli",
-      "name": "GUI for CLI",
+      "id": "bedside",
+      "name": "bedside",
       "category": "major",
-      "repo": "WGSExtract/gui-for-cli-outdated",
+      "featured": true,
+      "repo": "theontho/bedside",
       "role": "author",
-      "status": "merged",
-      "progress": "Folded into WGS Extract as a single Tauri app. The ~30-toolkit experiments live on the old-experimental branch; see the AI desktop UI evaluation.",
-      "summary": "Turns a portable CLI-tool bundle into an installable desktop app. It started as the testbed for my AI desktop UI evaluation and became the framework behind the WGS Extract desktop app.",
+      "status": "active",
+      "progress": "Releasing regularly (v0.4.3) on Homebrew, Cargo and Scoop, with a live site and a 15-language shootout behind it.",
+      "summary": "Compact native system monitor with history for Linux, macOS and Windows: a 1-second daemon, columnar time-series store, adaptive btop-style TUI, fleet view, and read-only API in one ~3 MB Rust binary.",
       "highlights": [
-        "One TypeScript app: a web UI and a local Node backend, packaged as a native app with Tauri",
-        "Data-driven pages: setup steps, long-running commands, dynamic data sources, localisation, file pickers and terminal output",
-        "Served as the shared app for the AI desktop UI evaluation across about 30 toolkits",
-        "Over 600 commits and 22 releases before it was folded into WGS Extract"
+        "Single ~2.4–3.4 MB Rust binary with minimal dependencies and no root required",
+        "1-second sampling daemon with tiered columnar rollups (30 days raw, 2 years 1-min, 10+ years 15-min)",
+        "Adaptive TUI with live-to-year zoom and multi-host fleet view",
+        "Read-only API (local socket, SSH stdio, or Noise-encrypted TCP) and scriptable CLI",
+        "Built after benchmarking the same daemon and TUI across 15 languages (bedside-testlangs)"
       ],
       "tech": [
-        "TypeScript",
-        "Node",
-        "Tauri",
-        "Rust"
+        "Rust",
+        "TUI",
+        "System monitor",
+        "Time-series"
       ],
       "links": [
         {
-          "label": "AI desktop UI evaluation →",
-          "url": "gui-for-cli/index.html",
+          "label": "Website →",
+          "url": "https://theontho.github.io/bedside/",
           "primary": true
         },
         {
-          "label": "November 2026 rerun (live) →",
-          "url": "gui-for-cli/2026-11/index.html"
+          "label": "15-language shootout",
+          "url": "https://theontho.github.io/bedside/shootout.html"
         },
         {
-          "label": "old-experimental branch",
-          "url": "https://github.com/WGSExtract/gui-for-cli-outdated/tree/old-experimental"
+          "label": "Shootout repo",
+          "url": "https://github.com/theontho/bedside-testlangs"
         },
         {
-          "label": "Current home",
-          "url": "https://github.com/WGSExtract/wgsextract-cli/tree/main/gui"
+          "label": "Releases",
+          "url": "https://github.com/theontho/bedside/releases"
         }
       ],
       "screenshots": [
         {
-          "src": "screenshots/gui-for-cli/wgsextract-bundle.webp",
-          "caption": "Running the WGS Extract example bundle",
+          "src": "screenshots/bedside/tui.webp",
+          "caption": "bedside in multiple pane sizes, host and fleet views",
+          "source": "Repository README"
+        },
+        {
+          "src": "screenshots/bedside/site.webp",
+          "caption": "bedside project website",
+          "source": "Live site capture"
+        }
+      ]
+    },
+    {
+      "id": "intentbench-explorer",
+      "name": "IntentBench Explorer",
+      "category": "major",
+      "featured": true,
+      "when": "December 2026",
+      "repo": "theontho/intentbench-explorer",
+      "role": "author",
+      "status": "active",
+      "progress": "Live on GitHub Pages with 94 model runs across 8 providers/routes, three judge versions, and English vs. Chinese and political-topic evaluations.",
+      "summary": "Independent IntentBench reproduction and extension across 94 model runs: interactive Pareto frontiers, rankings, business-area heatmaps, and multi-language studies of how often models silently change what you asked for.",
+      "highlights": [
+        "Interactive Pareto frontiers, sortable leaderboard, and business-area heatmaps comparing silent and disclosed instruction departures",
+        "Direct reproduction comparison tracing scoring gaps against the original paper",
+        "Multi-judge analysis (Judge 3.2/3.3/3.4) across ~8,000 judgments on departure types, motives, disclosure and reviewer agreement",
+        "English vs. Simplified Chinese study (143 requests) and 39 political/historical topics across four language variants",
+        "Self-contained static site with downloadable reproduction dataset and Zstandard CSV aggregates"
+      ],
+      "tech": [
+        "HTML",
+        "JavaScript",
+        "AI evaluation",
+        "Data viz"
+      ],
+      "links": [
+        {
+          "label": "Open the interactive report →",
+          "url": "https://theontho.github.io/intentbench-explorer/",
+          "primary": true
+        },
+        {
+          "label": "Methodology",
+          "url": "https://theontho.github.io/intentbench-explorer/methods.html"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "screenshots/intentbench-explorer/report.webp",
+          "caption": "Pareto frontier comparing capability against instruction departures",
+          "source": "Live site capture"
+        }
+      ]
+    },
+    {
+      "id": "agent-coord",
+      "name": "agent-coord & pr-coord",
+      "category": "major",
+      "featured": true,
+      "repo": "theontho/agent-coord",
+      "role": "author",
+      "status": "active",
+      "progress": "Running daily across my own machines with prebuilt Go releases, an interactive fleet and token-spend TUI, and pr-coord managing PR queues.",
+      "summary": "Shares CPU, RAM, disk and named locks between many AI coding agents across your machines, paired with a multi-host PR landing coordinator.",
+      "highlights": [
+        "Per-user scheduling daemon with FIFO + backfill queues, elastic leases, fair share across projects, and learned job sizing",
+        "RAM ceilings via systemd/cgroups on Linux, process-tree sampling on macOS, and job objects on Windows",
+        "Named locks (GPU, VMs), multi-host SSH placement, detached runs, and an agent message inbox",
+        "pr-coord multi-host pull-request merge train and test-evidence dashboards"
+      ],
+      "tech": [
+        "Go",
+        "Python",
+        "cgroups",
+        "AI agents"
+      ],
+      "links": [
+        {
+          "label": "Releases",
+          "url": "https://github.com/theontho/agent-coord/releases"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "screenshots/agent-coord/overview.webp",
+          "caption": "agent-coord fleet overview: leases, quotas and token use across hosts",
+          "source": "Repository README"
+        },
+        {
+          "src": "screenshots/agent-coord/usage.webp",
+          "caption": "Token totals by agent and 30-day spend chart",
+          "source": "Repository README"
+        },
+        {
+          "src": "screenshots/agent-coord/pr-coord-overview.webp",
+          "caption": "pr-coord overview: pull-request pipeline, hosts and runner load",
+          "source": "Repository README"
+        },
+        {
+          "src": "screenshots/agent-coord/pr-coord-hosts.webp",
+          "caption": "pr-coord hosts: machines, roles and active jobs",
           "source": "Repository README"
         }
       ]
     },
     {
       "id": "desktop-ui-eval",
-      "name": "AI desktop UI evaluation: one app, ~30 toolkits",
-      "page": "gui-for-cli/index.html",
-      "category": "major",
-      "featured": true,
-      "repo": "WGSExtract/gui-for-cli-outdated",
-      "role": "author",
-      "status": "finished",
-      "progress": "Ran 7–26 May 2026 with GPT-5.5 in GitHub Copilot CLI (plus GPT-5.4 and Claude Opus 4.7). The rewrites averaged 2.55/5; SwiftUI and Tauri won, and Tauri now ships in WGS Extract.",
-      "summary": "I had AI agents build the same real desktop app in about 30 UI toolkits, then benchmarked every window and hand-rated every screenshot to see how well each one came out.",
-      "highlights": [
-        "SwiftUI, AppKit, Tauri, Electron, Flutter, Compose, Slint, Gio, Iced, egui, ImGui, Raygui, Qt/QML, GTK4, Avalonia, wxPython, Textual and more, all running the WGS Extract bundle",
-        "34 screenshots rated 1–5, with implementation difficulty, completeness and active hours per toolkit",
-        "The fastest renderers (4–21 ms) were rated 2/5; Flutter, Compose Desktop, wxPython and Swift AppKit reached 4/5",
-        "React Native was the one outright failure: about 23k lines and the AI's desktop app still never launched into its UI",
-        "Reusing one complete WebUI beat rewriting the app per toolkit; the WebUI launchers mostly tested packaging, startup and memory"
-      ],
-      "tech": [
-        "AI evaluation",
-        "Swift",
-        "Rust",
-        "Dart",
-        "Kotlin",
-        "TypeScript",
-        "Python"
-      ],
-      "links": [
-        {
-          "label": "Open the evaluation →",
-          "url": "gui-for-cli/index.html",
-          "primary": true
-        },
-        {
-          "label": "November 2026 rerun (live) →",
-          "url": "gui-for-cli/2026-11/index.html"
-        },
-        {
-          "label": "old-experimental branch",
-          "url": "https://github.com/WGSExtract/gui-for-cli-outdated/tree/old-experimental"
-        },
-        {
-          "label": "Platform lessons article",
-          "url": "https://github.com/WGSExtract/gui-for-cli-outdated/blob/old-experimental/site_src/platform-lessons.md"
-        }
-      ],
-      "screenshots": [
-        {
-          "src": "screenshots/gui-for-cli/eval/flutter.webp",
-          "caption": "Flutter: rated 4/5, the strongest rewrite",
-          "source": "Evaluation screenshot (May 2026)"
-        },
-        {
-          "src": "screenshots/gui-for-cli/eval/compose-desktop.webp",
-          "caption": "Compose Desktop: rated 4/5",
-          "source": "Evaluation screenshot (May 2026)"
-        },
-        {
-          "src": "screenshots/gui-for-cli/eval/swiftui-macos.webp",
-          "caption": "SwiftUI: the native reference",
-          "source": "Evaluation screenshot (May 2026)"
-        },
-        {
-          "src": "screenshots/gui-for-cli/eval/slint.webp",
-          "caption": "Slint: rated 2/5 despite an excellent footprint",
-          "source": "Evaluation screenshot (May 2026)"
-        },
-        {
-          "src": "screenshots/gui-for-cli/eval/imgui-cpp.webp",
-          "caption": "C++ Dear ImGui: fastest (3.6 ms), rated 2/5",
-          "source": "Evaluation screenshot (May 2026)"
-        },
-        {
-          "src": "screenshots/gui-for-cli/eval/avalonia.webp",
-          "caption": "Avalonia: rated 1/5 (a config error on screen)",
-          "source": "Evaluation screenshot (May 2026)"
-        }
-      ],
-      "noStats": true,
-      "when": "May 2026"
-    },
-    {
-      "id": "gui-shootout-2026-11",
-      "name": "GUI shootout, November 2026",
+      "name": "AI desktop UI shootout: one app, ~30 toolkits",
       "page": "gui-for-cli/2026-11/index.html",
       "category": "major",
-      "featured": true,
-      "when": "November 2026",
+      "when": "May & Nov 2026",
       "noStats": true,
       "role": "author",
-      "status": "active",
-      "progress": "Running now with Claude Opus 5.5; the results page updates live as each toolkit lands, and a Windows pass follows on an Azure VM.",
-      "summary": "A rerun of the May evaluation: one AI agent per toolkit rebuilds the same desktop app from scratch on about 30 Linux UI toolkits, then the best ones are ported to Windows. Live results, screenshots and May-vs-November comparisons.",
+      "status": "finished",
+      "progress": "Two rounds completed: May 2026 (GPT-5.5 / GPT-5.4 / Opus 4.7) averaged 2.55/5 across rewrites; the November 2026 rerun (Claude Opus 5.5) built all 30 toolkits on both Linux and Windows 11 and jumped to 4.23/5 (supervisor visual) on matched toolkits.",
+      "summary": "I had AI agents build the same real desktop app across ~30 UI toolkits in May 2026, then reran the shootout from scratch in November 2026 on Linux and Windows 11 with before/after ratings and benchmarks.",
       "highlights": [
-        "Same app and bundle as May, stricter rules: from scratch, no old code, native windows only, no embedded WebUI",
-        "Flutter, Compose, Qt, GTK4, Slint, Avalonia, egui, Iced, Gio, GPUI, Makepad, Tkinter, Textual and more, including new entries such as Moonframe and Freya",
-        "Every build is captured by one Xvfb harness at 1280×800 with a readiness marker, ready time and memory",
-        "Before/after view: each toolkit's May screenshot next to its November build, with both ratings",
-        "So far the supervisor's ratings sit far above May's on the same toolkits; Avalonia went from 1/5 to 5/5"
+        "Same WGS Extract bundle across ~30 toolkits: SwiftUI, Tauri, Flutter, Compose, Qt, GTK4, Slint, Avalonia, egui, Iced, Gio, GPUI, ImGui and more",
+        "May 2026 round averaged 2.55/5 across rewrites; SwiftUI and Tauri won, and React Native failed to launch its UI",
+        "November 2026 rerun rebuilt all 30 from scratch with native windows only (no embedded WebUI) on Linux (Xvfb 1280×800) and Windows 11 (Azure VM)",
+        "Mean supervisor visual rating jumped from 2.41/5 to 4.23/5 across matched toolkits (Avalonia 1/5 → 5/5), and React Native launched on both platforms",
+        "Interactive before/after slider comparing every toolkit's May build next to its November build"
       ],
       "tech": [
         "AI evaluation",
         "Rust",
+        "Swift",
         "Python",
         "Go",
         "C++",
         "Dart",
         "Kotlin",
-        "C#"
+        "C#",
+        "TypeScript"
       ],
       "links": [
         {
-          "label": "Open the live results →",
+          "label": "November 2026 shootout →",
           "url": "gui-for-cli/2026-11/index.html",
           "primary": true
         },
         {
-          "label": "May 2026 evaluation",
+          "label": "May 2026 evaluation →",
           "url": "gui-for-cli/index.html"
         }
       ],
       "screenshots": [
-        {
-          "src": "screenshots/gui-shootout-2026-11/results.webp",
-          "caption": "The live results page: progress, ratings and every toolkit",
-          "source": "Results page (November 2026)"
-        },
         {
           "src": "screenshots/gui-shootout-2026-11/before-after.webp",
           "caption": "Before → after: May's builds next to November's",
           "source": "Results page (November 2026)"
         },
         {
+          "src": "screenshots/gui-shootout-2026-11/results.webp",
+          "caption": "November 2026 shootout results, ratings and benchmarks",
+          "source": "Results page (November 2026)"
+        },
+        {
           "src": "screenshots/gui-shootout-2026-11/gpui.webp",
-          "caption": "GPUI: nearly identical to the reference app",
+          "caption": "GPUI (November 2026): nearly identical to the reference app",
           "source": "Shootout screenshot (November 2026)"
+        },
+        {
+          "src": "screenshots/gui-for-cli/eval/flutter.webp",
+          "caption": "Flutter (May 2026): rated 4/5, the strongest rewrite",
+          "source": "Evaluation screenshot (May 2026)"
+        },
+        {
+          "src": "screenshots/gui-for-cli/eval/compose-desktop.webp",
+          "caption": "Compose Desktop (May 2026): rated 4/5",
+          "source": "Evaluation screenshot (May 2026)"
+        },
+        {
+          "src": "screenshots/gui-for-cli/eval/swiftui-macos.webp",
+          "caption": "SwiftUI (May 2026): the native reference",
+          "source": "Evaluation screenshot (May 2026)"
         }
       ]
     },
@@ -342,7 +375,6 @@
       "name": "Apple Silicon genome aligner hillclimb",
       "page": "apple-silicon-aligners/index.html",
       "category": "major",
-      "featured": true,
       "when": "November 2026",
       "repo": "WGSExtract/wgsextract-cli",
       "noStats": true,
@@ -376,8 +408,8 @@
           "url": "https://github.com/WGSExtract/wgsextract-cli/blob/main/native/README.md"
         },
         {
-          "label": "macos-aligners-14 release",
-          "url": "https://github.com/WGSExtract/wgsextract-cli/releases/tag/macos-aligners-14"
+          "label": "macos-aligners-18 release",
+          "url": "https://github.com/WGSExtract/wgsextract-cli/releases/tag/macos-aligners-18"
         },
         {
           "label": "16 GB M1 genome",
@@ -416,7 +448,6 @@
       "id": "dawnbreakers",
       "name": "The Dawn-Breakers",
       "category": "major",
-      "featured": true,
       "repo": "theontho/dawnbreakers",
       "role": "author",
       "status": "active",
@@ -501,17 +532,19 @@
       "repo": "theontho/amaran-cli",
       "role": "author",
       "status": "stable",
-      "progress": "Published on npm as amaran-light-cli with 25 releases. A Raspberry Pi runs the daemon, dashboard and circadian service for my desk lights every day.",
+      "progress": "Published on npm as amaran-light-cli with 28 releases (v1.15.0), plus a native Rust port (rust/) using ~1/10th the memory on my Raspberry Pi.",
       "summary": "Controls Aputure Amaran lights from the command line or a local web dashboard, through Amaran Desktop or directly over Bluetooth Mesh, with circadian lighting that follows the sun.",
       "highlights": [
         "A local control dashboard: live per-light readback with estimated lux, brightness/lux/Kelvin sliders, and colour, effects, fan and group controls",
         "auto-cct sets colour temperature and brightness from the sun's position, with live-weather adjustment and a daily Kelvin/intensity/lux graph",
         "A background service applies it every minute, with per-light caps and temporary manual overrides",
         "Its own Bluetooth Mesh daemon, so the vendor app is optional; runs on macOS or Linux (systemd)",
+        "Native Rust port (rust/) with matching commands, config and BLE daemon at ~10% of the Node memory footprint",
         "Presets, scenes, groups, effects, fan profiles and thermal telemetry from the CLI too"
       ],
       "tech": [
         "TypeScript",
+        "Rust",
         "Node",
         "Bluetooth Mesh",
         "Web dashboard"
@@ -688,11 +721,11 @@
     {
       "id": "ai-node-management",
       "name": "AI Node Management",
-      "category": "minor",
+      "category": "archive",
       "repo": "theontho/ai-node-management",
       "role": "author",
-      "status": "active",
-      "progress": "Used to provision my own Linux and Windows AI machines.",
+      "status": "finished",
+      "progress": "Archived; no longer actively used.",
       "summary": "Builds reproducible, unattended USB installers for remotely managed Linux and Windows AI nodes, with an optional Orca appliance reachable only over Tailscale.",
       "highlights": [
         "Unattended Ubuntu Server 24.04 and Windows 11 Pro installers with safe automatic disk selection",
@@ -711,10 +744,60 @@
       "screenshots": []
     },
     {
+      "id": "apple-feedback-cli",
+      "name": "Apple Feedback CLI",
+      "category": "minor",
+      "repo": "theontho/apple-feedback-cli",
+      "role": "author",
+      "status": "beta",
+      "progress": "Released v0.1.0 on Homebrew and Python packaging; always opens pre-filled drafts for review without auto-submitting.",
+      "summary": "Zero-dependency macOS CLI and Python module for pre-filling Apple Feedback Assistant drafts with privatized sysdiagnose and System Information reports.",
+      "highlights": [
+        "Reads Feedback Assistant's local CoreData catalog read-only to skip the platform picker and evaluate dynamic form conditions",
+        "Auto-attaches a pseudonymized .spx System Information report verified for zero leaks",
+        "Pluggable sysdiagnose privatization (fakeMustache, sysdiagnose-inspector, or built-in allowlist pseudonymizer)",
+        "Stages attachments cleanly to work around Feedback Assistant's sandbox bug"
+      ],
+      "tech": [
+        "Python",
+        "macOS",
+        "CLI"
+      ],
+      "links": [
+        {
+          "label": "Releases",
+          "url": "https://github.com/theontho/apple-feedback-cli/releases"
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "arq-purge",
+      "name": "arq-purge",
+      "category": "minor",
+      "repo": "theontho/arq-purge",
+      "role": "author",
+      "status": "early",
+      "progress": "Alpha software tested on synthetic and fresh Arq 7 sets; never modifies the source set and verifies every written object before publishing.",
+      "summary": "Alpha tool that retroactively purges newly excluded paths (caches, build output, VM images) from all historical snapshots of an Arq 7 backup set by writing a verified new copy.",
+      "highlights": [
+        "Reads a quiescent copy or snapshot and writes a separate purged backup set",
+        "Dry-run by default with removal reports and reclaimed-space estimates",
+        "Strict verification decrypts/hashes every object and checks source equivalence",
+        "Fail-closed protected paths (Documents, Desktop, .ssh, browser profiles, AI logs) require explicit overrides"
+      ],
+      "tech": [
+        "Python",
+        "Backup",
+        "CLI"
+      ],
+      "links": [],
+      "screenshots": []
+    },
+    {
       "id": "ffmi-calculator",
       "name": "FFMI Calculator",
       "category": "side",
-      "featured": true,
       "repo": "theontho/ffmi-calculator",
       "role": "author",
       "status": "stable",
@@ -774,31 +857,27 @@
       ]
     },
     {
-      "id": "hypr-control",
-      "name": "Omarchy System Settings",
+      "id": "yt-gemini-summarize",
+      "name": "YouTube → Gemini Summarize",
       "category": "side",
-      "repo": "theontho/hypr-control",
+      "repo": "theontho/yt-gemini-summarize",
       "role": "author",
-      "status": "early",
-      "progress": "Used daily on my Omarchy machine.",
-      "summary": "A System Preferences-style control center for Hyprland and Quickshell, themed to match Omarchy.",
+      "status": "stable",
+      "progress": "Works across Chromium browsers, Firefox, and as a standalone userscript, with model selection and custom prompt templates.",
+      "summary": "Browser extension (Chrome, Brave, Edge, Firefox) and userscript that adds a Summarize button to YouTube videos, thumbnails, embeds and links to open a Gemini summary chat in one click.",
       "highlights": [
-        "An icon grid like classic macOS System Preferences",
-        "Mouse acceleration-curve editor with per-device profiles",
-        "Network, Tailscale, Bluetooth, sound, displays, appearance, printers and controllers",
-        "Startup-command management with Hyprland validation and rollback"
+        "Adds Summarize controls on watch pages, home/search/playlist thumbnails, Shorts, embeds, hovered links, and right-click menus",
+        "Toolbar popup shows last summary status and lets you pick the Gemini model (default Flash-Lite), prompt template, and auto-send behavior"
       ],
       "tech": [
-        "Python",
-        "QML",
-        "Quickshell",
-        "Hyprland"
+        "JavaScript",
+        "Browser extension"
       ],
       "links": [],
       "screenshots": [
         {
-          "src": "screenshots/hypr-control/system-settings.webp",
-          "caption": "Settings overview",
+          "src": "screenshots/yt-gemini-summarize/extension.webp",
+          "caption": "The Summarize button on a YouTube video page with the toolbar popup open",
           "source": "Repository README"
         }
       ]
@@ -810,12 +889,12 @@
       "repo": "theontho/skill-dump",
       "role": "author",
       "status": "active",
-      "progress": "Installed on all my machines; updates on every git pull.",
+      "progress": "Installed on all my machines; updates via skill-dump update and pulls tool sources like agent-coord.",
       "summary": "My AI-agent skills, plus the command-line tools my agents use on every computer, installed by one command.",
       "highlights": [
-        "One curl command installs the tools, skills and agent instructions, and keeps them updated",
-        "Links skills into Claude, Codex, Copilot and other agents' skill folders",
-        "Tools for agent coordination, audited sudo and 1Password sessions, and more",
+        "One curl command installs the tools, skills and agent instructions, and links agent-coord and pr-coord from theontho/agent-coord",
+        "Links skills into Claude, Codex, Copilot and other agents' skill folders, plus Pi extensions",
+        "Includes agent-wait, cdp-session, cleanup-worktrees, agent-usage, and audited sudo/1Password sessions",
         "Can also be installed from agent skill marketplaces"
       ],
       "tech": [
@@ -835,11 +914,11 @@
     {
       "id": "python-template",
       "name": "Python template",
-      "category": "tooling",
+      "category": "archive",
       "repo": "theontho/python-template",
       "role": "author",
       "status": "stable",
-      "progress": "The starting point for my Python CLIs.",
+      "progress": "Archived; no longer actively used.",
       "summary": "A best-practice starter for Python CLI projects.",
       "highlights": [
         "uv, Ruff, Mypy and Pytest",
@@ -856,11 +935,11 @@
     {
       "id": "ts-cli-template",
       "name": "TypeScript CLI template",
-      "category": "tooling",
+      "category": "archive",
       "repo": "theontho/ts-cli-template",
       "role": "author",
       "status": "stable",
-      "progress": "The starting point for my TypeScript CLIs.",
+      "progress": "Archived; no longer actively used.",
       "summary": "A best-practice starter for TypeScript CLIs on Bun.",
       "highlights": [
         "Bun runtime and tests, Commander.js, and Biome",
@@ -877,11 +956,11 @@
     {
       "id": "apple-template",
       "name": "Apple template",
-      "category": "tooling",
+      "category": "archive",
       "repo": "theontho/apple-template",
       "role": "author",
       "status": "stable",
-      "progress": "The starting point for my iOS and macOS apps.",
+      "progress": "Archived; no longer actively used.",
       "summary": "A best-practice starter for iOS apps, macOS apps and Swift command-line tools.",
       "highlights": [
         "Swift 6 with SwiftPM as the source of truth",
@@ -901,13 +980,13 @@
       "name": "Sheprd (formerly Herdr UI)",
       "category": "contrib",
       "repo": "sheprd-labs/sheprd",
-      "fork": "theontho/herdr-gpui",
+      "fork": "theontho/sheprd",
       "role": "contributor",
       "status": "contributing",
-      "progress": "17 merged pull requests so far.",
+      "progress": "22 merged pull requests so far.",
       "summary": "A native Rust desktop app for running a team of coding agents across your laptop, SSH build boxes and cloud sandboxes. I contribute features and fixes.",
       "highlights": [
-        "Added GPU and video-memory load per host in the sidebar and status bar",
+        "Added CPU, memory, GPU, video-memory and listening-port telemetry for local, Linux and Windows SSH hosts",
         "Added Azure VMs and sandboxes as devices",
         "Shared one SSH login per host for the app's short commands",
         "Open remote folders in VS Code, reopen closed tabs, and move tabs between workspaces"
@@ -979,42 +1058,6 @@
       ]
     },
     {
-      "id": "pi-browser",
-      "name": "Partial Inventory Browser",
-      "category": "contrib",
-      "repo": "portlandiator/PI_browser",
-      "fork": "theontho/PI_browser",
-      "role": "contributor",
-      "status": "contributing",
-      "progress": "One pull request under review: word study, translation research and a concordance of authorized renderings.",
-      "summary": "A static bilingual reading room for more than 29,000 Bahá'í texts, with English and Persian/Arabic originals side by side, search and a subject graph.",
-      "highlights": [
-        "Proposed word-study and translation-research views",
-        "A concordance of authorized renderings"
-      ],
-      "tech": [
-        "JavaScript",
-        "Static site"
-      ],
-      "links": [
-        {
-          "label": "Live site",
-          "url": "https://portlandiator.github.io/PI_browser/"
-        },
-        {
-          "label": "My pull request",
-          "url": "https://github.com/portlandiator/PI_browser/pull/53"
-        }
-      ],
-      "screenshots": [
-        {
-          "src": "screenshots/pi-browser/reading-room.webp",
-          "caption": "The catalog view",
-          "source": "Live site capture"
-        }
-      ]
-    },
-    {
       "id": "yleaf",
       "name": "Yleaf",
       "category": "contrib",
@@ -1038,6 +1081,79 @@
         }
       ],
       "screenshots": []
+    },
+    {
+      "id": "fastvep",
+      "name": "fastVEP",
+      "category": "contrib",
+      "repo": "Huang-lab/fastVEP",
+      "fork": "theontho/fastVEP",
+      "role": "contributor",
+      "status": "contributing",
+      "progress": "1 merged pull request.",
+      "summary": "High-performance Variant Effect Predictor written in Rust. I contributed an ACMG classification fix so PM3 requires PM2 rarity.",
+      "highlights": [
+        "Fixed ACMG PM3 logic to require PM2 rarity before awarding PM3 (PR #196, merged)"
+      ],
+      "tech": [
+        "Rust",
+        "Bioinformatics"
+      ],
+      "links": [
+        {
+          "label": "fastVEP.org",
+          "url": "https://fastVEP.org"
+        },
+        {
+          "label": "My pull requests",
+          "url": "https://github.com/Huang-lab/fastVEP/pulls?q=is%3Apr+author%3Atheontho"
+        }
+      ],
+      "screenshots": []
+    },
+    {
+      "id": "gui-for-cli",
+      "name": "GUI for CLI",
+      "category": "archive",
+      "noStats": true,
+      "role": "author",
+      "status": "merged",
+      "progress": "Folded into WGS Extract as a single Tauri app. See the AI desktop UI evaluation and WGS Extract GUI.",
+      "summary": "Turns a portable CLI-tool bundle into an installable desktop app. It started as the testbed for my AI desktop UI evaluation and became the framework behind the WGS Extract desktop app.",
+      "highlights": [
+        "One TypeScript app: a web UI and a local Node backend, packaged as a native app with Tauri",
+        "Data-driven pages: setup steps, long-running commands, dynamic data sources, localisation, file pickers and terminal output",
+        "Served as the shared app for the AI desktop UI evaluation across about 30 toolkits",
+        "Over 600 commits and 22 releases before it was folded into WGS Extract"
+      ],
+      "tech": [
+        "TypeScript",
+        "Node",
+        "Tauri",
+        "Rust"
+      ],
+      "links": [
+        {
+          "label": "AI desktop UI evaluation →",
+          "url": "gui-for-cli/index.html",
+          "primary": true
+        },
+        {
+          "label": "November 2026 rerun →",
+          "url": "gui-for-cli/2026-11/index.html"
+        },
+        {
+          "label": "Current home",
+          "url": "https://github.com/WGSExtract/wgsextract-cli/tree/main/gui"
+        }
+      ],
+      "screenshots": [
+        {
+          "src": "screenshots/gui-for-cli/wgsextract-bundle.webp",
+          "caption": "Running the WGS Extract example bundle",
+          "source": "Repository README"
+        }
+      ]
     },
     {
       "id": "wgsextract-dev-repo",
