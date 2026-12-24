@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-23T16:38:45+00:00",
+  "generated_at": "2026-12-24T16:30:45+00:00",
   "projects": {
     "wgsextract-cli": {
       "stars": 9,
       "forks": 1,
       "language": "Python",
-      "pushed_at": "2026-12-23T16:38:28Z",
+      "pushed_at": "2026-12-24T16:26:10Z",
       "created_at": "2026-05-02T02:30:04Z",
-      "open_issues": 137,
+      "open_issues": 103,
       "archived": false,
       "private": false,
       "url": "https://github.com/WGSExtract/wgsextract-cli",
@@ -20,19 +20,19 @@
       "stars": 3,
       "forks": 2,
       "language": "Rust",
-      "pushed_at": "2026-12-23T16:33:31Z",
+      "pushed_at": "2026-12-23T22:43:40Z",
       "created_at": "2026-12-06T23:04:33Z",
-      "open_issues": 4,
+      "open_issues": 3,
       "archived": false,
       "private": false,
       "url": "https://github.com/theontho/bedside",
       "release": {
-        "tag": "v0.5.0",
-        "published_at": "2026-12-22T23:11:39Z"
+        "tag": "v0.5.1",
+        "published_at": "2026-12-23T23:27:23Z"
       }
     },
     "intentbench-explorer": {
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "language": "HTML",
       "pushed_at": "2026-12-23T05:25:29Z",
@@ -43,18 +43,18 @@
       "url": "https://github.com/theontho/intentbench-explorer"
     },
     "agent-coord": {
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "language": "Go",
-      "pushed_at": "2026-12-23T16:31:28Z",
+      "pushed_at": "2026-12-24T02:16:57Z",
       "created_at": "2026-12-13T02:14:46Z",
-      "open_issues": 6,
+      "open_issues": 8,
       "archived": false,
       "private": false,
       "url": "https://github.com/theontho/agent-coord",
       "release": {
-        "tag": "agent-meter-cbac73908947310c",
-        "published_at": "2026-12-23T08:40:24Z"
+        "tag": "agent-meter-5d94de9560208fc5",
+        "published_at": "2026-12-24T01:42:14Z"
       }
     },
     "desktop-ui-eval": {},
@@ -62,9 +62,9 @@
       "stars": 9,
       "forks": 1,
       "language": "Python",
-      "pushed_at": "2026-12-23T16:38:28Z",
+      "pushed_at": "2026-12-24T16:26:10Z",
       "created_at": "2026-05-02T02:30:04Z",
-      "open_issues": 137,
+      "open_issues": 103,
       "archived": false,
       "private": false,
       "url": "https://github.com/WGSExtract/wgsextract-cli",
@@ -74,7 +74,7 @@
       }
     },
     "dawnbreakers": {
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "language": "TypeScript",
       "pushed_at": "2026-11-06T08:56:16Z",
@@ -88,7 +88,7 @@
       "stars": 10,
       "forks": 1,
       "language": "Rust",
-      "pushed_at": "2026-12-23T08:34:52Z",
+      "pushed_at": "2026-12-24T00:10:35Z",
       "created_at": "2025-10-27T05:31:57Z",
       "open_issues": 2,
       "archived": false,
@@ -100,7 +100,7 @@
       }
     },
     "ssi-lights": {
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "language": "HTML",
       "pushed_at": "2026-11-28T21:25:25Z",
@@ -228,7 +228,7 @@
       "stars": 0,
       "forks": 0,
       "language": "Python",
-      "pushed_at": "2026-12-23T16:21:57Z",
+      "pushed_at": "2026-12-24T01:49:41Z",
       "created_at": "2026-05-05T17:52:51Z",
       "open_issues": 2,
       "archived": false,
@@ -269,12 +269,12 @@
       "url": "https://github.com/theontho/apple-template"
     },
     "sheprd": {
-      "stars": 2491,
-      "forks": 231,
+      "stars": 2494,
+      "forks": 232,
       "language": "Rust",
-      "pushed_at": "2026-12-23T08:52:04Z",
+      "pushed_at": "2026-12-24T11:55:19Z",
       "created_at": "2026-09-20T05:22:39Z",
-      "open_issues": 211,
+      "open_issues": 216,
       "archived": false,
       "private": false,
       "url": "https://github.com/sheprd-labs/sheprd",
@@ -610,7 +610,7 @@
       ]
     },
     "fastvep": {
-      "stars": 175,
+      "stars": 176,
       "forks": 39,
       "language": "Rust",
       "pushed_at": "2026-12-08T20:58:12Z",
