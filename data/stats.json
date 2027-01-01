@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-31T17:13:35+00:00",
+  "generated_at": "2027-01-01T17:26:39+00:00",
   "projects": {
     "wgsextract-cli": {
       "stars": 9,
       "forks": 1,
       "language": "Python",
-      "pushed_at": "2026-12-31T17:11:08Z",
+      "pushed_at": "2027-01-01T17:22:46Z",
       "created_at": "2026-05-02T02:30:04Z",
-      "open_issues": 121,
+      "open_issues": 123,
       "archived": false,
       "private": false,
       "url": "https://github.com/WGSExtract/wgsextract-cli",
@@ -46,15 +46,15 @@
       "stars": 2,
       "forks": 0,
       "language": "Go",
-      "pushed_at": "2026-12-29T17:57:40Z",
+      "pushed_at": "2026-12-31T23:09:14Z",
       "created_at": "2026-12-13T02:14:46Z",
-      "open_issues": 8,
+      "open_issues": 3,
       "archived": false,
       "private": false,
       "url": "https://github.com/theontho/agent-coord",
       "release": {
-        "tag": "pr-coordinator-fbba17acc60535df",
-        "published_at": "2026-12-29T01:40:46Z"
+        "tag": "pr-coordinator-82728b37dda598b2",
+        "published_at": "2026-12-31T23:09:36Z"
       }
     },
     "desktop-ui-eval": {},
@@ -62,9 +62,9 @@
       "stars": 9,
       "forks": 1,
       "language": "Python",
-      "pushed_at": "2026-12-31T17:11:08Z",
+      "pushed_at": "2027-01-01T17:22:46Z",
       "created_at": "2026-05-02T02:30:04Z",
-      "open_issues": 121,
+      "open_issues": 123,
       "archived": false,
       "private": false,
       "url": "https://github.com/WGSExtract/wgsextract-cli",
@@ -273,12 +273,12 @@
       "url": "https://github.com/theontho/apple-template"
     },
     "sheprd": {
-      "stars": 2514,
-      "forks": 239,
+      "stars": 2519,
+      "forks": 241,
       "language": "Rust",
-      "pushed_at": "2026-12-31T17:11:46Z",
+      "pushed_at": "2027-01-01T17:24:10Z",
       "created_at": "2026-09-20T05:22:39Z",
-      "open_issues": 241,
+      "open_issues": 234,
       "archived": false,
       "private": false,
       "url": "https://github.com/sheprd-labs/sheprd",
@@ -287,16 +287,8 @@
         "published_at": "2026-12-28T13:48:33Z"
       },
       "merged_prs": 22,
-      "open_prs": 1,
+      "open_prs": 0,
       "pull_requests": [
-        {
-          "number": 2403,
-          "title": "feat(bedside): bedside as a data backend for load, ports and capacity",
-          "url": "https://github.com/sheprd-labs/sheprd/pull/2403",
-          "state": "open",
-          "created_at": "2026-12-14T07:51:20Z",
-          "merged_at": null
-        },
         {
           "number": 1603,
           "title": "fix(moonframe): show the GPU, honor the status bar button settings, and drag the window from the sidebar",
@@ -617,7 +609,7 @@
       "stars": 177,
       "forks": 39,
       "language": "Rust",
-      "pushed_at": "2026-12-08T20:58:12Z",
+      "pushed_at": "2027-01-01T16:56:10Z",
       "created_at": "2026-03-31T12:38:10Z",
       "open_issues": 1,
       "archived": false,
